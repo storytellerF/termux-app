@@ -9,6 +9,9 @@
 
 [Termux](https://termux.dev) is an Android terminal application and Linux environment.
 
+This fork adds [session profiles](#session-profiles-in-this-fork). The
+[installation sources below](#installation) distribute upstream Termux builds.
+
 Note that this repository is for the app itself (the user interface and the terminal emulation). For the packages installable inside the app, see [termux/termux-packages](https://github.com/termux/termux-packages).
 
 Quick how-to about Termux package management is available at [Package Management](https://github.com/termux/termux-packages/wiki/Package-Management). It also has info on how to fix **`repository is under maintenance or down`** errors when running `apt` or `pkg` commands.
@@ -47,6 +50,22 @@ The core [Termux](https://github.com/termux/termux-app) app comes with the follo
 ##
 
 
+
+## Session profiles in this fork
+
+Open the session drawer and tap **Profiles**, then **+** to create a preset.
+
+1. Enter a name and choose a base connection. **Local Shell** uses the Termux
+   shell. For **SSH Connection**, install OpenSSH in Termux and configure an
+   explicit `Host` alias in `~/.ssh/config`. For **Proot Shell**, install a
+   distribution with `proot-distro` first.
+2. Optionally set a target directory, add environment variables as `NAME=value`
+   on separate lines, or enter a startup command. Existing environment variables
+   take precedence. A startup command ends the session when it exits. These
+   options require `/bin/sh` on SSH and Proot targets.
+3. Tap **Save Profile**, then tap the saved profile in **Profiles** to launch
+   a session. If you set up an SSH alias or install a Proot distribution while
+   the editor is open, tap **Refresh connections** to update the list.
 
 ## Installation
 
@@ -260,9 +279,8 @@ belong to the application and finish even if the initiating screen is closed.
 Run the deterministic host tests with
 `./gradlew :app:testDebugUnitTest --tests com.termux.app.profiles.ProfileHostTest`.
 
-For opt-in physical-device checks using a real SSH Docker server in QEMU Alpine
-and an Ubuntu Proot guest, see [Profile device tests](scripts/profile-device/README.md).
-The PowerShell runner holds the shared device lock and preserves existing app data.
+For opt-in checks using a dedicated Android device, an OpenSSH fixture, and an
+Ubuntu Proot guest, see [Profile device tests](scripts/profile-device/README.md).
 
 The [termux-shared](termux-shared) library was added in [`v0.109`](https://github.com/termux/termux-app/releases/tag/v0.109). It defines shared constants and utils of the Termux app and its plugins. It was created to allow for the removal of all hardcoded paths in the Termux app. Some of the termux plugins are using this as well and rest will in future. If you are contributing code that is using a constant or a util that may be shared, then define it in `termux-shared` library if it currently doesn't exist and reference it from there. Update the relevant changelogs as well. Pull requests using hardcoded values **will/should not** be accepted. Termux app and plugin specific classes must be added under `com.termux.shared.termux` package and general classes outside it. The [`termux-shared` `LICENSE`](termux-shared/LICENSE.md) must also be checked and updated if necessary when contributing code. The licenses of any external library or code must be honoured.
 
